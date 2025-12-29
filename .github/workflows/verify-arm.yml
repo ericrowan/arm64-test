@@ -1,0 +1,17 @@
+name: Verify Native ARM64
+on: [push]
+
+jobs:
+  check-arch:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Proof of Architecture
+        run: |
+          echo "Hello World!"
+          echo "Architecture check: $(uname -m)"
+          if [ "$(uname -m)" = "aarch64" ]; then
+            echo "✅ SUCCESS: This is running on native ARM64."
+          else
+            echo "❌ FAILED: This is not an ARM64 runner."
+            exit 1
+          fi
